@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Hospital - Gestión de Médicos</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Clinica si te salvas</h1>
+            <p>Gestión de Médicos y Usuarios</p>
+        </div>
+
+        <!-- Sección de Autenticación -->
+        <div id="auth-section" class="auth-section">
+            <div class="tabs">
+                <button class="tab active" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+                <button class="tab" onclick="switchAuthTab('register')">Registrarse</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form">
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn">Iniciar Sesión</button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="hidden">
+                <form onsubmit="register(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-id">ID Usuario:</label>
+                            <input type="text" id="reg-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-name">Nombre Completo:</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Correo Electrónico:</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password">Contraseña:</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Teléfono:</label>
+                            <input type="tel" id="reg-phone" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Registrarse</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sección Principal (oculta inicialmente) -->
+        <div id="main-section" class="main-section hidden">
+            <div class="header">
+                <h2>Bienvenido, <span id="user-name"></span></h2>
+                <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+            </div>
+
+            <!-- Formulario para agregar médico -->
+            <div class="form-section">
+                <h3>Agregar Nuevo Médico</h3>
+                <form onsubmit="addDoctor(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doctor-id">ID Médico:</label>
+                            <input type="text" id="doctor-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-name">Nombre Completo:</label>
+                            <input type="text" id="doctor-name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doctor-specialty">Especialidad:</label>
+                            <input type="text" id="doctor-specialty" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-phone">Teléfono:</label>
+                            <input type="tel" id="doctor-phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctor-email">Correo Electrónico:</label>
+                        <input type="email" id="doctor-email" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Agregar Médico</button>
+                </form>
+            </div>
+
+            <!-- Lista de médicos -->
+            <div class="doctors-section">
+                <h3>Médicos Registrados</h3>
+                <div id="doctors-list" class="doctors-list"></div>
+            </div>
+        </div>
+
+        <div id="alert-container"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
+
+
